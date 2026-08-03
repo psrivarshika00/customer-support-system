@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: backend
+
+  config:
+    import: "optional:file:.env[.properties]"
+
+  servlet:
+    multipart:
+      max-file-size: 30MB
+      max-request-size: 30MB
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/customer_support?createDatabaseIfNotExist=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+
+  mail:
+    host: ${MAIL_SMTP_HOST:smtp.gmail.com}
+    port: ${MAIL_SMTP_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_APP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  ai:
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          model: gemini-2.5-flash
+          temperature: 0.3
+
+server:
+  port: 8080
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: strict
+        secure: ${SESSION_COOKIE_SECURE:false}
+
+app:
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD:admin123}
+  ai:
+    auto-response:
+      enabled: ${AUTO_RESPONSE_ENABLED:true}
+      # Number of knowledge-base sections to retrieve per ticket. The knowledge base
+      # currently has 3 sections; lower this once it grows beyond a handful.
+      top-k: 3
+  mail:
+    provider: ${MAIL_PROVIDER:logging}
+    support-address: ${SUPPORT_EMAIL_ADDRESS:support@yourdomain.com}
+    sendgrid:
+      api-key: ${SENDGRID_API_KEY:}
+    inbound:
+      webhook-token: ${SENDGRID_INBOUND_WEBHOOK_TOKEN:}
